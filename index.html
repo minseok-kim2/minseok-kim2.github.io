@@ -268,8 +268,12 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 .wl{display:inline-block;margin-bottom:6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9dbaff}
 .wpn.ai .wl{color:#6ee7b7}
 .wpn p{margin:0}
-.box .pr{display:block;margin-bottom:3px;color:var(--mute);font-size:.92em}
-.box .pr::after{content:" →";color:#5b8cff}
+.box.me ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.box.me li{margin:0;padding:12px 14px;border-radius:12px;background:rgb(13 15 18/.55);border:1px solid rgb(91 140 255/.18);font-size:15px;line-height:1.6}
+.box.me li.ps{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:baseline}
+.box .lb{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#2a3039;color:#b4bcc6;white-space:nowrap}
+.box .lb.s{background:rgb(91 140 255/.22);color:#b9cdff}
+.box .pq{color:var(--mute)}
 .wsum{padding-top:18px;border-top:1px solid var(--line)}
 .prose p{margin:0 0 16px;font-size:17.5px;line-height:1.8;color:#b9c1cb}
 .prose p:last-child{margin-bottom:0}
@@ -462,7 +466,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 .pn small{display:block;color:var(--mute);font-size:13px}
 .pn b{font-size:16px}
 .lock{overflow:hidden}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split{display:grid;grid-template-columns:1fr;gap:12px}
 .split.one{grid-template-columns:1fr}
 .box{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .box.me{border-color:rgb(91 140 255/.45);background:rgb(91 140 255/.07)}
@@ -493,7 +497,7 @@ const PROJECTS=[
  line:"팀플 첫 회의가 목소리 큰 사람 뜻대로 흘러가지 않도록, 익명 응답을 AI가 분석해 합의안을 제안하는 웹 서비스",
  stack:["Python","FastAPI","Pydantic","pytest","OpenAI API","Tailscale"],
  summary:"팀 첫 회의에서 회의 시간, 역할, 연락 규칙을 정할 때 쓰는 웹 서비스입니다. 팀원이 익명으로 답하면 AI 서버가 응답을 카테고리별로 분석해 합의안을 제안하고, 팀장이 최종안을 고릅니다. 저는 AI 분석 서버(FastAPI)를 맡아 Spring 서버와 연결했고, 이 프로젝트는 국제학술대회 논문으로 채택됐습니다.",
- mine:["분석 유형 9개 중 회의 일정·업무 분배 등 C1~C4 구현 (규칙 기반 Baseline 엔진은 AI 팀원과 공동)", "인원이 늘면 업무 분배(C2) 계산을 감당할 수 없었음 → 개인별 누적 역할 수를 상태로 잡는 DP로 바꾸고, 상한에 걸리면 어설픈 결과 대신 오류를 돌려주게 함", "의견 원문이 LLM에 그대로 가면 개인정보가 샐 수 있었음 → 주제 수준으로 바꾼 표현만 보내고, 응답은 Pydantic으로 다시 검증하고, 호출이 실패하면 기존 분석 결과만 돌려주게 함. 코드를 반복 실행하며 예외 상황 검증", "프론트·Spring·AI 서버가 서로 다른 PC 3대에서 돌아 연동이 막혔음 → Tailscale로 묶고 IP를 환경변수로 주입해 2026.11.11 통합 검증 완료", "마이크로스톤 결과보고서 작성"],
+ mine:["분석 유형 C1~C4 구현 (회의 일정·업무 분배 등, Baseline 엔진은 팀원과 공동)", "인원이 늘면 업무 분배 계산이 감당되지 않음 → 개인별 누적 역할 수를 상태로 잡는 DP로 변경", "의견 원문을 LLM에 보내면 개인정보가 샐 수 있음 → 주제 수준 표현만 보내고, 응답은 Pydantic으로 재검증, 실패하면 기존 분석 결과만 반환", "세 서버가 서로 다른 PC 3대에서 돌아 연동이 막힘 → Tailscale로 연결해 통합 검증 완료", "마이크로스톤 결과보고서 작성"],
  teamwork:["프론트엔드(React)·팀장 1명, 백엔드(Spring Boot·MySQL) 2명, AI 2명, 디자인 2명","나머지 분석 유형(C5~C7, 중간 점검, 동료 평가)은 AI 팀원 담당","웹 배포, DigiCon-26 논문은 팀원 5인 공동 저자"],
  points:["(구조) 브라우저는 Spring 서버만 호출하고, Spring이 AI 서버를 호출하는 구조입니다.","(공동 개발) 후보 선정은 규칙 기반 엔진이 하고 LLM은 자유서술 의견 요약에만 씁니다. 같은 응답에 같은 결과가 나와야 왜 그 안이 나왔는지 설명할 수 있기 때문입니다. '불가능' 응답은 점수가 아니라 제약 조건으로 처리하고, 계산은 Fraction으로 해 반올림 오차를 없앴습니다.","(내 담당) 업무 분배(C2)는 처음에 전체 경우를 다 따졌는데 인원이 늘면 감당이 안 됐습니다. 개인별 누적 역할 수를 상태로 잡는 DP로 바꾸고, 상한에 걸리면 어설픈 부분 결과 대신 오류를 돌려주게 했습니다.","(내 담당) 자유서술 의견은 원문을 보내지 않고 로컬에서 주제 수준 표현으로 바꾼 것만 LLM에 보냅니다. 개인정보가 섞인 의견은 통째로 빼고, 응답은 Structured Outputs와 Pydantic으로 다시 검증합니다. 호출이 실패하면 의견 없이 기존 분석 결과만 돌려줍니다.","(AI 서버 공동 설계) 오류를 422·409·500·503 등 코드로 나눠, Spring 쪽이 메시지 문자열을 파싱하지 않고 errorCode만 보고 재시도 여부를 정할 수 있게 했습니다."],
  trouble:["프론트(Mac), Spring·MySQL(팀원 PC), AI 서버(내 Windows PC)가 각자 다른 컴퓨터에서 돌아 연동이 어려움 → Tailscale로 묶고 IP를 소스에 넣지 않고 환경변수로 주입하도록 정리, 2026.11.11 통합 검증 완료"],
@@ -503,7 +507,7 @@ const PROJECTS=[
  line:"금방 쓸 메모는 정해진 시간 뒤 저절로 사라지고 오래 둘 메모는 따로 보관되는 메모·협업 앱",
  stack:["Java 21","Spring Boot 3.3","Spring Security","JJWT","JPA","MySQL(RDS)","EC2"],
  summary:"임시 메모가 쌓이고 협업 도구가 흩어지는 문제를 푸는 메모·협업 앱입니다. '불' 메모는 6·12·24시간 뒤 자동으로 사라지고, '얼음' 메모는 오래 보관되며, 팀스페이스에서 공지·할일·일정을 함께 관리합니다. 저는 Spring Boot 백엔드를 팀원들과 함께 만들었고, 앱은 2026년 10월 Google Play에 출시됐습니다.",
- mine:["팀원과 함께 JWT 인증 구현 → 액세스 토큰 30분·리프레시 토큰 14일로 나누고 재발급과 2단계 인증 엔드포인트를 둠", "(팀원과 공동) 인증·메모·팀스페이스 등 17개 도메인 Spring Boot 백엔드 개발 → AWS EC2·RDS 배포, Google Play 출시", "관련 논문 공동 저술 → ICRP 학술지 게재, PlatCon-26 국제학술대회 영어 구두 발표"],
+ mine:["JWT 인증 구현: 액세스 토큰 30분 · 리프레시 토큰 14일, 재발급과 2단계 인증 (팀원과 공동)", "17개 도메인 Spring Boot 백엔드 개발, EC2·RDS 배포와 Google Play 출시 (팀원과 공동)", "관련 논문 공동 저술: ICRP 학술지 게재, PlatCon-26 영어 구두 발표"],
  teamwork:["React Native 클라이언트, 디자인, 설문 기반 기획","백엔드 17개 도메인, 약 3,900줄 (백엔드 공동)","AWS EC2·RDS 배포와 Google Play 출시"],
  points:["(팀) 팀 내부 의견만으로는 근거가 부족해 설문(59명 응답)으로 문제를 확인한 뒤 기능을 정했습니다.","(백엔드 공동) JWT 인증을 직접 구현했습니다. 액세스 토큰 30분, 리프레시 토큰 14일로 나누고 재발급과 2단계 인증 엔드포인트를 두었습니다.","(백엔드 공동) 인증, 메모, 팀스페이스, 친구, 알림 등 17개 도메인을 만들고 AWS EC2·RDS에 배포했습니다."],
  trouble:[],
@@ -513,7 +517,7 @@ const PROJECTS=[
  line:"당뇨가 있는 사람이 \"이거 먹어도 돼?\"라고 물으면 영양 정보와 혈당 부담을 근거로 답하는 식사 관리 챗봇",
  stack:["Python","LangChain","FAISS","OpenAI","pandas"],
  summary:"당뇨가 있는 사람이 음식을 물으면 열량, 탄수화물, 혈당 부담을 근거와 함께 알려 주는 RAG 챗봇입니다. 저는 혈당 부담 판단과 한 끼 합산 도구를 맡아, 숫자는 코드가 계산하고 LLM은 설명만 하도록 만들었습니다. 2인 팀으로 TAVE 18기 전반기 스터디 2위를 받았습니다.",
- mine:["LLM이 영양 수치를 지어내면 안 됐음 → 열량·탄수화물·순탄수를 코드로 계산해 혈당 부담을 낮음/보통/높음으로 판단하는 도구 구현", "여러 음식을 한 끼로 묻는 질문이 많았음 → 합계와 가장 부담이 큰 음식을 알려 주는 한 끼 합산 도구 구현", "SigLIP 음식 사진 검색은 데이터 규모 때문에 기간 안에 임베딩이 어려웠음 → 사진 검색은 중단하고 음식 분류 이름을 영양 DB 연결에 활용, 역할을 영양 계산 도구로 옮김"],
+ mine:["LLM이 영양 수치를 지어낼 수 있음 → 열량·탄수화물을 코드로 계산해 혈당 부담을 낮음/보통/높음으로 판단하는 도구 구현", "여러 음식을 한 끼로 묻는 질문이 많음 → 합계와 가장 부담이 큰 음식을 알려 주는 합산 도구 구현", "사진 데이터가 너무 커 기간 안에 임베딩이 어려움 → 사진 검색은 중단하고, 음식 분류 이름은 영양 DB 연결에 활용"],
  teamwork:["텍스트 RAG 파트(가이드라인 검색, 검색 방식 비교 평가)는 팀원 담당","음식 516개 영양 표 구축과 챗봇 에이전트 구성은 팀 공동"],
  points:["(팀 공동) 열량·탄수화물·혈당 부담 등급은 모두 코드가 계산하고 LLM은 그 결과를 문장으로만 풀어 씁니다. 답변 출처도 실제로 호출된 도구를 보고 코드가 붙이며, 혈당 부담 등급은 참고용이라고 명시했습니다.","(내 담당) 혈당 부담 판단과 한 끼 합산 도구를 구현했습니다. 열량·탄수화물·순탄수를 코드로 계산해 낮음/보통/높음으로 표시하고, 여러 음식을 묶으면 합계와 가장 부담이 큰 음식을 알려 줍니다.","(팀 공동) 음식 2개 이상을 묻는 질문에서 합산 도구를 한 번에 호출하는 비율은 프롬프트 규칙을 추가한 뒤 90%에서 100%가 됐습니다.","(팀 공동) 식약처 식품영양성분 DB와 AI-Hub 음식 분류를 연결해 음식 516개짜리 표를 만들었습니다.","(팀원 담당) 질문 60개로 검색 방식 다섯 가지를 비교했습니다. 채택한 방식(FAISS + 태그 가감점)은 Hit@4 0.967, MRR@4 0.915였고, 리랭커는 Precision만 오르고 응답 지연이 늘어 뺐습니다."],
  trouble:["SigLIP으로 음식 사진 검색을 맡았지만 데이터셋 규모 때문에 기간 안에 Colab에서 전부 임베딩하기 어려웠음 → 사진 검색은 내려놓고 분류 이름만 영양 DB 연결에 쓰고, 영양 계산 도구 구현으로 역할을 옮김"],
@@ -523,7 +527,7 @@ const PROJECTS=[
  line:"7문항 성향 테스트 결과로 나에게 맞는 여행지와 경로를 추천해 주는 앱",
  stack:["Java 21","Spring Boot 3.5","Spring Security","JWT","JPA","MySQL"],
  summary:"7문항 성향 테스트를 하면 나에게 맞는 여행지 후보와 경로를 바로 추천해 주는 앱입니다. 저는 팀장으로 일정과 마감을 관리하고, ERD 설계와 추천 API를 맡았습니다. 공공 API가 실패해도 추천 결과가 비지 않도록 백엔드를 설계했고, 관련 논문으로 우수논문상을 받았습니다.",
- mine:["팀원 참여도 편차로 일정이 자주 밀렸음 → 팀장으로 다음 일정을 최소 2주 전에 공지하고, 기능 단위로 마감을 나눠 관리", "ERD 설계 → 성향 테스트 결과를 DB에 저장하고, 여행 일정과 방문지를 별도 테이블로 분리", "공공 API가 실패하면 추천이 전부 비어 버렸음 → DB 후보를 먼저 채우고 TourAPI 결과를 덧붙이는 추천 API 구현, 점수와 추천 사유를 함께 반환", "학회 논문 제1저자 → 한국정보기술전략혁신학회 우수논문상"],
+ mine:["팀원 참여도 차이로 일정이 자주 밀림 → 팀장으로 일정을 2주 전에 공지하고, 기능 단위로 마감 관리", "ERD 설계: 성향 테스트 결과 저장, 여행 일정과 방문지 테이블 분리", "공공 API가 실패하면 추천이 비어 버림 → DB 후보를 먼저 채우는 추천 API 구현, 추천 사유도 함께 반환", "학회 논문 제1저자: 한국정보기술전략혁신학회 우수논문상"],
  teamwork:["백엔드 2명 · 프론트엔드 1명 · 기획·디자인 2명","여행 일정 관리, 커뮤니티, 환율 비교, 오프라인 지도 등 부가 기능은 팀원 담당"],
  points:["(내 담당) DB 후보와 TourAPI 후보를 '이름+주소' 정규화 키의 LinkedHashMap에 담아 순서를 유지하며 중복을 없앴습니다. DB를 먼저 넣어 충돌하면 자체 데이터가 우선합니다.","(내 담당) 점수는 성향 키워드 일치 +3, 목적지 +2, 공공 데이터 태그 +1로 매기고, 점수와 함께 '성향 키워드 일치: 문화, 박물관' 같은 추천 사유를 돌려줘 화면에서 이유를 보여 줄 수 있게 했습니다.","(내 담당) 엔티티를 응답에 노출하지 않고 DTO로 변환해 엔티티 변경이 API 스펙으로 새지 않게 했습니다."],
  trouble:["TourAPI 응답이 4단 중첩이고 결과 수에 따라 item이 배열·단일 객체·빈 값으로 바뀜 → DTO 자동 매핑 대신 JsonNode 트리 탐색과 isArray 검증으로 전환","공공 API가 실패하면 추천 전체가 비어 버림 → DB 후보를 먼저 채우고 외부 결과는 보조로 덧붙이며, 인증키가 없으면 호출 전에 바로 반환","팀원 참여도 편차 → 다음 일정을 최소 2주 전에 공지하고, 늦은 밤이라도 전원이 모일 수 있는 시간에 회의, 기능 단위로 마감을 정해 관리"],
@@ -543,7 +547,7 @@ const PROJECTS=[
  line:"장병이 매일 받는 퀘스트를 수행하며 레벨과 능력치를 올리는 군 복무 자기계발 앱",
  stack:["Java 21","Spring Boot","JPA","MySQL","React Native","Pinecone"],
  summary:"군 복무 기간의 자기계발을 RPG 게임처럼 바꾼 앱으로, 근력·체력·지력·정신력·생존술 5가지 능력치와 실제 군 생활에 맞춘 퀘스트 454개를 줍니다. 저는 Spring Boot API 서버와 LLM 퀘스트 추천을 팀원들과 함께 만들었습니다. 이틀간의 국방 AI·SW 해커톤에서 만들어 장려상을 받았습니다.",
- mine:["같은 퀘스트라도 사람·날짜마다 진행 상태가 달라야 했음 → 퀘스트 원본 454종과 배정 기록을 테이블로 나눈 Spring Boot API를 팀원과 공동 개발 (조회·완료·랭킹·커뮤니티)", "협동 퀘스트를 혼자 버튼만 눌러 끝낼 수 있었음 → 동료의 4자리 PIN을 입력해야 완료되게 함 (팀원과 공동)", "수행 이력을 Vector DB에 임베딩해 다음 날 퀘스트 비중을 조정하는 LLM 추천 엔진 공동 개발"],
+ mine:["같은 퀘스트도 사람·날짜마다 진행 상태가 달라야 함 → 퀘스트 원본 454종과 배정 기록을 테이블로 분리 (팀원과 공동)", "협동 퀘스트를 혼자서도 완료할 수 있음 → 동료의 4자리 PIN을 입력해야 완료되게 변경 (팀원과 공동)", "수행 이력 기반 LLM 퀘스트 추천 엔진 개발 (팀원과 공동)"],
  teamwork:["React Native 앱 UI와 관리자 대시보드는 팀원 담당","퀘스트 데이터 454개는 팀이 함께 구축"],
  points:["(백엔드 공동) 퀘스트 원본(454종)과 사용자별·날짜별 배정 기록을 다른 테이블로 나눴습니다. 같은 퀘스트라도 사람과 날짜마다 진행 상태와 완료 시각이 달라야 하기 때문입니다.","(백엔드 공동) 협동 퀘스트는 동료의 4자리 PIN을 입력해야 완료되게 했습니다. 혼자 버튼만 누르면 끝나는 구조로는 같이 했는지 확인할 수 없었습니다.","(추천 공동) 수행 이력을 Vector DB에 임베딩해 다음 날 배정되는 퀘스트의 카테고리 비중을 조정합니다."],
  trouble:["로컬 환경 간 연결 문제를 발표 전까지 해결하지 못해, 퀘스트 조회·완료·랭킹 외 일부 화면은 목데이터로 시연 → 다음에는 코드보다 기기 간 통신부터 확인하고, 실제 구현과 목데이터 범위를 처음에 정해 두기로 함"],
@@ -552,7 +556,7 @@ const PROJECTS=[
  line:"OVERLAB과 같은 팀 합의 문제를 서버 없이 혼자 기획·검증해 만든 안드로이드 앱",
  stack:["Claude Code","React","TypeScript","Capacitor","Firebase","OpenAI API"],
  summary:"팀원이 서로의 답을 보지 않고 조건을 적으면 AI가 1안·2안을 근거와 함께 제안하고, 팀장이 확정하는 안드로이드 앱입니다. 팀 웹 프로젝트 OVERLAB과 같은 문제를 서버 없이 혼자 끝까지 만들 수 있는지 시험해 보려고 만들었고, 기획·설계·검증은 제가 하고 코드는 Claude Code로 작성했습니다. 2026 신한대학교 앱개발 경진대회에서 대상을 받았습니다.",
- mine:["기획, 화면 흐름, 데이터 구조, 보안 규칙, AI 응답 검증 규칙을 직접 정의", "AI가 인원보다 많은 역할을 배정하는 문제가 있었음 → 응답을 검사해 다시 요청하고, 그래도 틀리면 규칙 기반 배정으로 바꾸는 규칙 설계", "코드는 Claude Code로 작성 → 단위 테스트 245개, 보안 규칙 테스트 60개, 갤럭시 탭 실기기 테스트로 결과를 직접 확인"],
+ mine:["기획, 화면 흐름, 데이터 구조, 보안 규칙, AI 응답 검증 규칙 직접 정의", "AI가 인원보다 많은 역할을 배정함 → 응답을 검사해 다시 요청하고, 그래도 틀리면 규칙 기반 배정으로 대체", "코드는 Claude Code로 작성하고, 테스트 305개(단위 245 · 보안 규칙 60)와 실기기로 직접 검증"],
  teamwork:[],
  points:["서버를 두지 않고 Firestore와 익명 인증으로 구성했고, 누가 무엇을 볼 수 있는지는 보안 규칙으로 막았습니다. 중간점검은 팀장만, 동료평가는 본인 평균만 볼 수 있습니다.","AI 응답은 형식과 내용을 한 번 검사한 뒤 씁니다. 틀리면 다시 요청하고, 그래도 안 되면 규칙 기반 결과로 바꿔 보여 줍니다. 사용량은 기기당 하루 10회로 제한했습니다.","가입 없이 참여 코드로 들어오고, 기기를 바꾸면 복구 코드로 돌아옵니다. 복구 코드는 해시만 저장합니다."],
  trouble:["AI가 인원보다 많은 역할을 배정하는 문제 → 응답 검사 단계를 넣고, 재요청해도 틀리면 규칙 기반 배정으로 대체","결정방을 지워도 하위 데이터가 남는 문제 → 서버 없이는 완전 삭제가 어려워 보안 규칙으로 읽기를 막고, 완전 삭제는 서버 도입 과제로 남김"],
@@ -561,7 +565,7 @@ const PROJECTS=[
  line:"초보자가 시뮬레이터로 드론 조종을 배우고, 위험할 때는 시스템이 먼저 개입하는 관제 프로그램",
  stack:["Python","pymavlink","Tkinter","ArduPilot SITL","SQLite"],
  summary:"실제 기체 없이 시뮬레이터로 드론 조종을 배울 수 있는 지상 관제 프로그램입니다. 초보자는 경고를 놓치기 쉬워서, 배터리나 조종 상태가 위험해지면 시스템이 먼저 복귀시키거나 조작을 막도록 만들었습니다. 설계부터 구현까지 혼자 했고, 프로그램 저작권 등록을 마쳤습니다.",
- mine:["초보자는 경고만으로는 위험을 놓치기 쉬웠음 → 배터리 70% 이하면 확인 없이 자동 복귀(RTL), 조종 불가 모드에서는 조이스틱 차단", "GPS 튐으로 비행 거리가 부풀려졌음 → 샘플 간 1,000m 넘는 이동은 비정상으로 보고 제외", "설계부터 구현, 디버깅까지 단독 (약 2,200줄)"],
+ mine:["초보자는 경고만으로는 위험을 놓치기 쉬움 → 배터리 70% 이하면 자동 복귀, 조종 불가 상태에서는 조이스틱 차단", "GPS 튐으로 비행 거리가 부풀려짐 → 1,000m 넘게 순간 이동한 기록은 제외", "설계·구현·디버깅 단독 (약 2,200줄)"],
  teamwork:[],
  points:["경고만으로는 초보자가 놓치기 쉬워, 배터리 70% 이하에서는 확인 없이 자동 복귀(RTL)를 보내고 조종 불가 모드에서는 조이스틱을 막았습니다.","비행 중 안전 도우미는 LLM 대신 키워드와 현재 기체 상태를 조합하는 규칙 기반으로 만들었습니다. 그럴듯한 오답의 대가가 크고, 야외에서는 네트워크를 믿을 수 없으며, 50ms 갱신 주기에 API 왕복이 맞지 않기 때문입니다.","시뮬레이터를 앱이 직접 실행·종료하고, 비정상 종료에도 프로세스가 남지 않게 했습니다. 지도 타일은 SQLite로 동봉해 오프라인에서도 보입니다."],
  trouble:["기체 방향에 맞춘 아이콘 회전으로 지도가 버벅임 → 각도가 1도 넘게 바뀔 때만 이미지를 다시 만들도록 변경","GPS 튐으로 비행 거리가 부풀려짐 → 샘플 간 1,000m 초과 이동은 비정상으로 보고 제외","경고 음성이 겹침 → 큐와 전용 스레드로 하나씩 순차 재생"],
@@ -639,7 +643,7 @@ $("#aw").innerHTML=RESUME.filter(b=>b.t!=="경력 · 활동").map(b=>`<div class
 const ORDER=["overlab","gyojiphap","bium","agent",...MORE].map(byId);
 const sheet=$("#sheet"),ov=$("#ov");let lastFocus=null;
 const sec=(h,a,arrow)=>a.length?`<div class="sec"><h4>${h}</h4><ul>${a.map(x=>`<li>${arrow?esc(x).replace(" → ",' <span class="arw">→</span> '):tagged(x)}</li>`).join("")}</ul></div>`:"";
-const contrib=p=>`<div class="sec"><h4>맡은 일과 기여</h4><div class="split${p.teamwork.length?"":" one"}"><div class="box me"><b>내가 직접 한 것</b><ul>${p.mine.map(x=>{const k=x.indexOf(" → ");return `<li>${k>0?`<span class="pr">${esc(x.slice(0,k))}</span>${esc(x.slice(k+3))}`:esc(x)}</li>`}).join("")}</ul></div>${p.teamwork.length?`<div class="box"><b>팀이 함께 한 것 · 팀원 담당</b><ul>${p.teamwork.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div></div>`;
+const contrib=p=>`<div class="sec"><h4>맡은 일과 기여</h4><div class="split${p.teamwork.length?"":" one"}"><div class="box me"><b>내가 직접 한 것</b><ul>${p.mine.map(x=>{const k=x.indexOf(" → ");return k>0?`<li class="ps"><span class="lb">문제</span><span class="pq">${esc(x.slice(0,k))}</span><span class="lb s">해결</span><span>${esc(x.slice(k+3))}</span></li>`:`<li>${esc(x)}</li>`}).join("")}</ul></div>${p.teamwork.length?`<div class="box"><b>팀이 함께 한 것 · 팀원 담당</b><ul>${p.teamwork.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</div></div>`;
 const openP=id=>{
  const p=byId(id);if(!p)return;
  if(!sheet.classList.contains("open"))lastFocus=document.activeElement;
