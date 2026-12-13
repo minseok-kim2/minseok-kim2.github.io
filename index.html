@@ -43,7 +43,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 .rv-on .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv-on .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv-on .rv{opacity:1;transform:none}}
+
 </style>
 <script>if(location.hash)document.documentElement.classList.add("skipped");</script>
 </head>
@@ -153,7 +153,7 @@ h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 .skipped .role{animation:up .6s var(--ease) both,shine 6s 1s linear infinite}
 @media(max-width:900px){.hero{padding-top:150px}html{scroll-padding-top:150px}}
 @media(max-width:600px){.g1{width:220px;height:140px;left:4%}.cta .btn{min-height:52px;font-size:16px;padding:0 22px}}
-@media (prefers-reduced-motion:reduce){.intro-fog{display:none}}
+
 </style>
 <header class="band hero" id="top">
   <span class="glow g2"></span><span class="glow g3"></span><span class="glow g1"></span><span class="cglow" id="cglow" aria-hidden="true"></span>
@@ -672,7 +672,7 @@ window.addEventListener("hashchange",route);
 const nav=$("#nav"),prog=$("#prog"),topBtn=$("#topBtn");
 const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;topBtn.classList.toggle("show",y>innerHeight*.8)};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
-topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}));
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 
 /* 메뉴 밑줄이 현재 섹션을 따라감 */
 const bar=$("#bar"),navLinks=[...document.querySelectorAll("#links a")];
@@ -682,7 +682,7 @@ const spy=()=>{let cur="top";for(const s of secs){if(s.getBoundingClientRect().t
 addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);spy();
 
 /* 등장 애니메이션 (자바스크립트가 없으면 그냥 다 보임) */
-if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+if("IntersectionObserver" in window&&true){
  document.documentElement.classList.add("rv-on");
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sib=[...e.target.parentElement.children].filter(x=>x.classList.contains("rv"));e.target.style.transitionDelay=Math.min(sib.indexOf(e.target),5)*70+"ms";e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
@@ -690,7 +690,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
 
 /* 커서 반응 히어로: 마우스 쪽으로 빛이 따라옴 (글자는 고정) */
 const hero=$("#top"),cg=$("#cglow");
-if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+if(matchMedia("(pointer:fine)").matches&&true){
  let tx=0,ty=0,gx=0,gy=0,on=false,raf=0;
  const loop=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;cg.style.transform=`translate3d(${gx}px,${gy}px,0)`;
   if(on||Math.abs(tx-gx)+Math.abs(ty-gy)>.5)raf=requestAnimationFrame(loop);else raf=0};
